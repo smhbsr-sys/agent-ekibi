@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Lokumcu</title>
+<meta name="claude:search" content="Lokumcu is a Turkish-language arcade puzzle game set in a pink candy shop. Pieces of smiling Turkish delight fall onto a copper tray; the player steers and rotates them, lines up three of a flavour, swaps neighbours and fills animal customers' orders before patience runs out. A mix of falling-block and match-3 games, like Tetris and Candy Crush.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffc4d4,#3a1230);--raf:light-dark(#f7a3bb,#4d1b40);--kav:light-dark(#fbb3c7,#451738);--ink:light-dark(#4a1030,#ffe6ee);--kart:light-dark(#fff6f0,#5a2148);--ah:#c81e55;--ay:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:600 16px/1.35 Nunito,system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom);-webkit-user-select:none;user-select:none}
+#arka{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+header{background:var(--ah);color:#fff;padding:calc(6px + env(safe-area-inset-top)) max(16px,calc(50vw - 380px)) 6px;display:flex;align-items:center;gap:8px}
+h1{font:800 32px/1 "Baloo 2",Nunito,sans-serif;margin:0;flex:1}
+.tente{height:22px;flex:none;background:radial-gradient(circle at 50% 0,var(--ah) 0 19px,transparent 20px) 0 0/80px 22px,radial-gradient(circle at 50% 0,#fff 0 19px,transparent 20px) 40px 0/80px 22px}
+button{font:800 18px/1 "Baloo 2",Nunito,sans-serif;min-height:44px;min-width:44px;border:0;border-radius:14px;cursor:pointer;color:#fff;background:var(--ah);touch-action:manipulation}
+button:focus-visible{outline:3px solid #ffd84d;outline-offset:2px}
+header h1{padding-top:4px}header button{background:#a01243;display:grid;place-items:center}
+header svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+main{flex:1;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:8px;padding:4px 12px 10px;width:100%;max-width:760px;margin:auto}
+#siparis{display:flex;align-items:center;gap:10px}
+#musteri{width:84px;height:80px;flex:none}
+.balon{flex:1;background:var(--kart);border-radius:18px;padding:8px 12px}
+.balon p{margin:0 0 4px;font-size:15px}
+#istek{display:flex;gap:4px 12px;flex-wrap:wrap}
+#istek span{display:flex;align-items:center;gap:4px;font:800 22px/1 "Baloo 2",Nunito,sans-serif}
+#istek canvas{width:30px;height:30px}#istek .ok{opacity:.45;text-decoration:line-through}
+.sabir{height:8px;border-radius:4px;background:light-dark(#f3d3d6,#3a1230);margin-top:6px;overflow:hidden}
+.sabir i{display:block;height:100%;background:var(--ah);border-radius:4px;transition:width .2s}
+#orta{display:grid;grid-template-columns:minmax(0,1fr) 78px;grid-template-rows:minmax(0,1fr);gap:10px;min-height:0}
+#kutu{position:relative;min-height:0;display:grid;place-items:center}
+#tahta{display:block;touch-action:none;cursor:pointer}
+#yan{display:flex;flex-direction:column;gap:12px;font-size:14px;padding-top:6px}
+#yan b{display:block;font:800 22px/1.1 "Baloo 2",Nunito,sans-serif;font-variant-numeric:tabular-nums}
+#sonraki{width:78px;height:62px;display:block}
+#takas{display:flex;gap:3px;flex-wrap:wrap;margin-top:4px}
+#takas i{width:12px;height:12px;border-radius:50%;background:light-dark(#e88aa6,#6d2f58)}#takas .d{background:var(--ink)}
+#tus{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#tus button{height:52px;display:grid;place-items:center;box-shadow:0 4px 0 #8c0f3a}
+#tus button:active{transform:translateY(3px);box-shadow:0 1px 0 #8c0f3a}
+#tus svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#perde{position:fixed;inset:0;z-index:2;padding:12px;display:grid;place-items:center;background:rgba(58,10,36,.35)}
+#perde[hidden]{display:none}
+#perde>div{background:var(--kart);border-radius:22px;padding:18px;width:min(400px,100%);max-height:100%;overflow:auto;box-shadow:0 8px 0 rgba(60,8,36,.45)}
+#perde h2{font:800 28px/1.1 "Baloo 2",Nunito,sans-serif;margin:0 0 8px}
+#perde ul{margin:0 0 14px;padding:0;list-style:none;display:grid;gap:8px;font-size:15px}
+#perde button{width:100%;height:50px;font-size:21px}
+#perde small{display:block;margin-top:10px;font-size:13px}
+@media(min-width:640px) and (min-height:480px),(orientation:landscape) and (max-height:520px){
+main{grid-template-columns:230px minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:10px 18px;padding-top:12px}
+#siparis{flex-direction:column;align-items:stretch;justify-content:center;gap:0}#musteri{width:190px;height:180px;margin:0 auto -8px}
+.balon{flex:none;padding:14px}.balon p{font-size:17px}#istek canvas{width:40px;height:40px}#istek span{font-size:28px}
+#orta{grid-row:1/3;grid-column:2}
+}
+@media(orientation:landscape) and (max-height:520px){header{padding-block:0}.tente{margin-bottom:-12px}#yan{gap:3px;padding:0}#sonraki{height:48px}#yan b{font-size:18px}#musteri{width:80px;height:76px}.balon{padding:8px 12px}h1{font-size:24px}}
+@media(hover:hover) and (min-width:640px){#tus button{height:46px}}
+</style></head><body>
+<svg id="arka" aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1200 900"></svg>
+<header><h1>Lokumcu</h1>
+<button id="ses" aria-label="Sesi kapat"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path id="dalga" d="M17 9q2 3 0 6M20 6q4 6 0 12"/></svg></button>
+<button id="dur" aria-label="Duraklat"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button></header>
+<div class="tente"></div>
+<main>
+<section id="siparis" aria-label="Sipariş"><svg id="musteri" viewBox="0 0 120 114" aria-hidden="true"></svg>
+<div class="balon"><p id="soz"></p><div id="istek"></div><div class="sabir"><i id="sabir"></i></div></div></section>
+<section id="orta"><div id="kutu"><canvas id="tahta" aria-label="Oyun tepsisi"></canvas>
+<div id="perde"><div><h2 id="pbas">Tepsiyi hazırla</h2><ul id="pic"></ul><button id="basla">Başla</button><small id="pnot"></small></div></div></div>
+<aside id="yan"><div>Sıradaki<canvas id="sonraki"></canvas></div><div>Puan<b id="puan">0</b></div><div>Seviye<b id="seviye">1</b></div><div>Takas<div id="takas"></div></div><div>Rekor<b id="rekor">0</b></div></aside></section>
+<div id="tus"><button data-t="sol" aria-label="Sola"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button data-t="don" aria-label="Döndür"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2-5M18 3v5h-5"/></svg></button><button data-t="at" aria-label="Bırak"><svg viewBox="0 0 24 24"><path d="M12 4v12M6 11l6 6 6-6M5 21h14"/></svg></button><button data-t="sag" aria-label="Sağa"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+</main>
+<script src="kurallar.js"></script>
+<script src="oyun.js"></script>
+</body></html>
