@@ -1,0 +1,6 @@
+# İş dosyaları gizli bilgi içerebilir; depoya girmez
+oda/isler/*
+!oda/isler/.gitkeep
+oda/pano.md
+.claude/settings.local.json
+.env
